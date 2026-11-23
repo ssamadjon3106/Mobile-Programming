@@ -65,7 +65,7 @@ class Product {
     price: (json['price'] as num).toDouble(),
     rating: (json['rating'] as num).toDouble(),
     brand: json['brand'] as String?,
-    tags: (json['tags'] as List).cast<String>(),
+    tags: (json['tags'] as List?)?.cast<String>() ?? [],
     thumbnail: json['thumbnail'] as String,
     dimensions: Dimensions.fromJson(json['dimensions'] as Map<String, dynamic>),
     reviews:
