@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
+import 'demos/explicit_demo.dart';
 import 'demos/implicit_demo.dart';
+import 'demos/physics_demo.dart';
+import 'demos/staggered_demo.dart';
 import 'demos/tween_demo.dart';
 
 void main() {
@@ -33,14 +36,14 @@ class HomeScreen extends StatelessWidget {
   // The ten rows of T2, in the same order and with the same numbers.
   static final demos = <Demo>[
     Demo('1 · Tween', 'Tween<double>, ColorTween', (_) => const TweenDemo()),
-    Demo('2 · Physics', 'SpringSimulation, GravitySimulation', (_) => const Placeholder()),
+    Demo('2 · Physics', 'SpringSimulation, GravitySimulation', (_) => const PhysicsDemo()),
     Demo('3 · Pre-canned', 'OpenContainer, FadeThroughTransition', (_) => const Placeholder()),
     Demo('4 · Implicit', 'AnimatedContainer, AnimatedOpacity', (_) => const ImplicitDemo()),
-    Demo('5 · Explicit', 'AnimationController', (_) => const Placeholder()),
+    Demo('5 · Explicit', 'AnimationController', (_) => const ExplicitDemo()),
     Demo('6 · Custom', 'CustomPainter', (_) => const Placeholder()),
     Demo('7 · Lottie / Rive', 'Lottie.asset, RiveAnimation', (_) => const Placeholder()),
     Demo('8 · Shared element', 'Hero', (_) => const Placeholder()),
-    Demo('9 · Staggered', 'Interval', (_) => const Placeholder()),
+    Demo('9 · Staggered', 'Interval', (_) => const StaggeredDemo()),
     Demo('10 · Animated list', 'AnimatedList, AnimatedGrid', (_) => const Placeholder()),
   ];
 
