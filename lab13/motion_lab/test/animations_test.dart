@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_lab/demos/animated_list_demo.dart';
+import 'package:motion_lab/demos/custom_demo.dart';
 import 'package:motion_lab/demos/explicit_demo.dart';
 import 'package:motion_lab/demos/hero_demo.dart';
 import 'package:motion_lab/demos/implicit_demo.dart';
@@ -8,6 +9,9 @@ import 'package:motion_lab/demos/physics_demo.dart';
 import 'package:motion_lab/demos/staggered_demo.dart';
 import 'package:motion_lab/demos/tween_demo.dart';
 import 'package:motion_lab/main.dart';
+import 'package:motion_lab/widgets/dots_painter.dart';
+import 'package:motion_lab/widgets/ring_painter.dart';
+import 'package:motion_lab/widgets/wave_painter.dart';
 
 Widget _app(Widget home) => MaterialApp(home: home);
 
@@ -143,6 +147,41 @@ void main() {
 
     expect(find.text('box-0'), findsOneWidget);
     expect(find.widgetWithText(AppBar, 'box-0'), findsOneWidget);
+  });
+
+  test('ring: shouldRepaint only when the progress changed', () {
+    expect(const RingPainter(0.5).shouldRepaint(const RingPainter(0.5)), isFalse);
+    expect(const RingPainter(0.5).shouldRepaint(const RingPainter(0.75)), isTrue);
+  });
+
+  testWidgets('custom: the wave runs for a second and paints a WavePainter', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(const CustomDemo()));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(
+      find.byWidgetPredicate((w) => w is CustomPaint && w.painter is WavePainter),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+
+    // Dispose the repeating controllers before the test ends.
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('dots: the three dots are a third of a turn apart', () {
+    final radii = [for (var i = 0; i < 3; i++) DotsPainter.radiusFor(i, 0)];
+    expect(radii.toSet().length, 3);
+    for (final r in radii) {
+      expect(r, greaterThanOrEqualTo(DotsPainter.minRadius - 0.001));
+      expect(r, lessThanOrEqualTo(DotsPainter.maxRadius + 0.001));
+    }
+    // One full turn later every dot is back where it started.
+    for (var i = 0; i < 3; i++) {
+      expect(DotsPainter.radiusFor(i, 1), closeTo(DotsPainter.radiusFor(i, 0), 0.001));
+    }
   });
 
   test('fling: friction carries a hard fling at least half a screen', () {

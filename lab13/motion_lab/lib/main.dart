@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart' show timeDilation;
 
 import 'demos/animated_list_demo.dart';
+import 'demos/custom_demo.dart';
+import 'demos/designer_demo.dart';
 import 'demos/explicit_demo.dart';
 import 'demos/hero_demo.dart';
 import 'demos/implicit_demo.dart';
@@ -43,8 +45,8 @@ class HomeScreen extends StatelessWidget {
     Demo('3 · Pre-canned', 'OpenContainer, FadeThroughTransition', (_) => const PrecannedDemo()),
     Demo('4 · Implicit', 'AnimatedContainer, AnimatedOpacity', (_) => const ImplicitDemo()),
     Demo('5 · Explicit', 'AnimationController', (_) => const ExplicitDemo()),
-    Demo('6 · Custom', 'CustomPainter', (_) => const Placeholder()),
-    Demo('7 · Lottie / Rive', 'Lottie.asset, RiveAnimation', (_) => const Placeholder()),
+    Demo('6 · Custom', 'CustomPainter', (_) => const CustomDemo()),
+    Demo('7 · Lottie / Rive', 'Lottie.asset, RiveAnimation', (_) => const DesignerDemo()),
     Demo('8 · Shared element', 'Hero', (_) => const HeroDemo()),
     Demo('9 · Staggered', 'Interval', (_) => const StaggeredDemo()),
     Demo('10 · Animated list', 'AnimatedList, AnimatedGrid', (_) => const AnimatedListDemo()),
