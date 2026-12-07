@@ -7,6 +7,7 @@ import 'package:motion_lab/demos/hero_demo.dart';
 import 'package:motion_lab/demos/implicit_demo.dart';
 import 'package:motion_lab/demos/physics_demo.dart';
 import 'package:motion_lab/demos/staggered_demo.dart';
+import 'package:motion_lab/demos/stretch_demos.dart';
 import 'package:motion_lab/demos/tween_demo.dart';
 import 'package:motion_lab/main.dart';
 import 'package:motion_lab/widgets/dots_painter.dart';
@@ -194,6 +195,31 @@ void main() {
     const ray = AlignmentRay(Alignment.center, Alignment(2, 0));
     expect(ray.transform(0), Alignment.center);
     expect(ray.transform(0.5).x, 1.0);
+  });
+
+  testWidgets('theme reveal: the tap swaps the app theme', (tester) async {
+    themeMode.value = ThemeMode.light;
+    await tester.pumpWidget(_app(const ThemeRevealDemo()));
+
+    await tester.tapAt(const Offset(200, 300));
+    await tester.pumpAndSettle();
+
+    expect(themeMode.value, ThemeMode.dark);
+    themeMode.value = ThemeMode.light;
+  });
+
+  testWidgets('implicit staggered: every step runs off the one before it', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(const ImplicitStaggeredDemo()));
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+
+    final box = tester.widgetList<AnimatedContainer>(
+      find.byType(AnimatedContainer),
+    ).first;
+    expect(box.constraints?.maxWidth, 200);
   });
 
   testWidgets('home: the list offers all ten demos', (tester) async {

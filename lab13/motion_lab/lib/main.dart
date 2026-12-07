@@ -10,6 +10,7 @@ import 'demos/implicit_demo.dart';
 import 'demos/physics_demo.dart';
 import 'demos/precanned_demo.dart';
 import 'demos/staggered_demo.dart';
+import 'demos/stretch_demos.dart';
 import 'demos/tween_demo.dart';
 
 void main() {
@@ -17,14 +18,26 @@ void main() {
   runApp(const MotionLabApp());
 }
 
+/// Which theme the whole app runs in. Stretch goal 2 flips this at the end of
+/// its circular reveal.
+final themeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
+
 class MotionLabApp extends StatelessWidget {
   const MotionLabApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Motion Lab',
-    theme: ThemeData(colorSchemeSeed: Colors.teal),
-    home: const HomeScreen(),
+  Widget build(BuildContext context) => ValueListenableBuilder<ThemeMode>(
+    valueListenable: themeMode,
+    builder: (context, mode, _) => MaterialApp(
+      title: 'Motion Lab',
+      theme: ThemeData(colorSchemeSeed: Colors.teal),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+      ),
+      themeMode: mode,
+      home: const HomeScreen(),
+    ),
   );
 }
 
@@ -54,7 +67,18 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Motion Lab')),
+    appBar: AppBar(
+      title: const Text('Motion Lab'),
+      actions: [
+        IconButton(
+          tooltip: 'Stretch goals',
+          icon: const Icon(Icons.auto_awesome),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const StretchGoalsScreen()),
+          ),
+        ),
+      ],
+    ),
     body: ListView(
       children: [
         for (final d in demos)
