@@ -42,7 +42,7 @@ The ✨ button in the home app bar opens the stretch goals.
 
 | Tag | Part |
 | --- | --- |
-| `p1-setup` | setup and the ten types |
+| `p1-setup-lab13` | setup and the ten types — named with the lab suffix because `p1-setup` is already taken by an earlier lab in this repository |
 | `p2-implicit` | implicit and tween animations |
 | `p3-explicit` | explicit, staggered and physics |
 | `p4-motion` | Hero, Material motion and animated lists |
