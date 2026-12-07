@@ -1,0 +1,20 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Flutter 3.50 marks `package:flutter/material.dart` as deprecated in
+    # favour of `package:material_ui/material_ui.dart`. The lab sheet samples
+    # import `package:flutter/material.dart`, and that import still works on
+    # every Flutter 3.x, so the whole app keeps using it. The new package only
+    # exists from 3.47 on, so switching would break the app on older SDKs.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - macos/**
+    - web/**
+
+linter:
+  rules:
+    - prefer_single_quotes
